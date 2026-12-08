@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Poznaj historię i zasadę działania szyfru Vigenère’a. Szyfruj i odszyfrowuj wiadomości lokalnie w przeglądarce.">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Szyfr Vigenère’a — CRYPTOLAB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Nawigacja główna">
+      <a class="brand" href="#home" aria-label="CRYPTOLAB — strona główna"><span class="brand-mark" aria-hidden="true">C</span> CRYPTOLAB</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Otwórz menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-menu" id="primary-menu">
+        <a href="#historia">Historia</a>
+        <a href="#zasada">Jak działa?</a>
+        <a href="#szyfrator">Szyfrator</a>
+        <a href="#przyklad">Przykład</a>
+        <a href="#ciekawostki">Ciekawostki</a>
+        <button class="theme-toggle" type="button" aria-label="Włącz tryb ciemny" title="Zmień motyw">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+          <span class="sr-only">Zmień motyw</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section container" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Kryptografia klasyczna</p>
+        <h1>Szyfr<br><span>Vigenère’a</span></h1>
+        <p class="hero-lead">Jeden klucz. Wiele alfabetów. Poznaj szyfr, który przez stulecia uchodził za niemożliwy do złamania.</p>
+        <p class="hero-detail">Polialfabetyczna metoda szyfrowania, w której każda litera klucza zmienia sposób kodowania wiadomości.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#zasada">Poznaj zasadę działania <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#szyfrator">Przejdź do szyfratora <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-aside" aria-label="Wizualizacja działania szyfru">
+        <p class="aside-label">Przesunięcie zależne od klucza</p>
+        <div class="cipher-line"><span>TEKST</span><strong>V I G E N E R E</strong></div>
+        <div class="cipher-line cipher-key"><span>KLUCZ</span><strong>K O T K O T K O</strong></div>
+        <div class="cipher-rule"></div>
+        <div class="cipher-line cipher-result"><span>WYNIK</span><strong>F W Z O B X B S</strong></div>
+        <p class="formula-caption">C = (P + K) mod 26</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="historia">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">01 / Kontekst</p>
+          <h2>Historia pełna<br><span>nieporozumień</span></h2>
+          <p>Nazwa szyfru przypisuje go niewłaściwej osobie — a jego prawdziwa historia jest jeszcze ciekawsza.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><span class="timeline-year">1553</span><div><h3>Wiele alfabetów, wiele pomysłów</h3><p>Włoski kryptograf Giovan Battista Bellaso opisał szyfr z użyciem hasła i tablicy, opierając się na wcześniejszych metodach polialfabetycznych. To rozwiązanie jest najbliższe temu, co dziś nazywamy szyfrem Vigenère’a.</p></div></article>
+          <article class="timeline-item reveal"><span class="timeline-year">1586</span><div><h3>Vigenère wchodzi do opowieści</h3><p>Blaise de Vigenère, francuski dyplomata i kryptograf, przedstawił własny, silniejszy szyfr z kluczem autokey. Popularny dziś szyfr z powtarzanym kluczem nie jest dokładnie tym algorytmem.</p></div></article>
+          <article class="timeline-item reveal"><span class="timeline-year">XIX w.</span><div><h3>Nazwa się przyjmuje</h3><p>W XIX wieku nazwisko Vigenère’a zaczęto błędnie łączyć z szyfrem opisanym wcześniej przez Bellasa. Przez długi czas powtarzany klucz i wiele alfabetów utrudniały analizę pojedynczych liter.</p></div></article>
+          <article class="timeline-item reveal"><span class="timeline-year">1863</span><div><h3>Powtarzalny klucz zdradza wzorzec</h3><p>Friedrich Kasiski opublikował metodę wykrywania długości klucza. Gdy długość jest znana, wiadomość można podzielić na grupy i analizować częstotliwości tak jak szyfr Cezara.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="zasada">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / Zasada działania</p>
+        <h2>Prosta matematyka,<br><span>wiele alfabetów</span></h2>
+        <p>Każda litera wiadomości jest przesuwana o wartość litery klucza. Klucz przesuwa się tylko wtedy, gdy trafimy na literę A–Z.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card reveal"><span class="step-number">01</span><h3>Wybierz wiadomość</h3><p>Zapisz tekst jawny. Spacje, cyfry i interpunkcja pozostają bez zmian.</p></article>
+        <article class="step-card reveal"><span class="step-number">02</span><h3>Dodaj klucz</h3><p>Dla klucza <code>KOT</code> powtarzaj litery pod kolejnymi literami tekstu: <code>KOTKOT…</code></p></article>
+        <article class="step-card reveal"><span class="step-number">03</span><h3>Zamień na liczby</h3><p>Przypisz literom wartości od 0 do 25: A = 0, B = 1, …, Z = 25.</p></article>
+        <article class="step-card reveal"><span class="step-number">04</span><h3>Oblicz szyfrogram</h3><p>Dodaj wartości tekstu i klucza, a następnie weź resztę z dzielenia przez 26.</p></article>
+      </div>
+      <div class="math-panel reveal">
+        <div class="math-formula"><span class="math-label">Szyfrowanie</span><div>\(C = (P + K) \bmod 26\)</div></div>
+        <div class="math-formula"><span class="math-label">Deszyfrowanie</span><div>\(P = (C - K + 26) \bmod 26\)</div></div>
+        <p><strong>P</strong> — wartość litery tekstu jawnego · <strong>K</strong> — wartość litery klucza · <strong>C</strong> — wartość szyfrogramu · <strong>mod 26</strong> — reszta z dzielenia przez 26.</p>
+      </div>
+      <div class="alphabet-wrap reveal">
+        <div class="alphabet-heading"><h3>Alfabet i wartości</h3><p>Indeksowanie zaczyna się od zera</p></div>
+        <div class="table-scroll" tabindex="0" aria-label="Tabela alfabetu A–Z i odpowiadających mu wartości">
+          <table class="alphabet-table"><tbody>
+            <tr><th scope="row">Litera</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+            <tr><th scope="row">Wartość</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="szyfrator">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">03 / Laboratorium</p>
+          <h2>Twój własny<br><span>szyfrator</span></h2>
+          <p>Wpisz wiadomość i klucz. Całe przetwarzanie odbywa się lokalnie w tej przeglądarce.</p>
+        </div>
+        <div class="cipher-tool reveal">
+          <div class="tool-topline"><span class="tool-status"><span></span> Tryb lokalny</span><span class="tool-note">Tekst nie jest wysyłany na serwer</span></div>
+          <div class="mode-switch" role="group" aria-label="Tryb szyfratora">
+            <button type="button" class="mode-button is-active" data-mode="encrypt" aria-pressed="true">Szyfrowanie</button>
+            <button type="button" class="mode-button" data-mode="decrypt" aria-pressed="false">Deszyfrowanie</button>
+          </div>
+          <form id="cipher-form" novalidate>
+            <div class="tool-fields">
+              <label class="field-label" for="message">Wiadomość <span id="message-count">0 znaków</span></label>
+              <textarea id="message" rows="5" placeholder="Wpisz tekst do zaszyfrowania…" autocomplete="off"></textarea>
+              <div class="field-row">
+                <label class="field-label" for="key">Klucz <span id="key-count">0 liter A–Z</span></label>
+                <input id="key" type="text" placeholder="np. KOT" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="tool-shortcuts"><span>Nie masz pomysłu?</span><button type="button" id="example-fill" class="text-button">Wstaw przykład</button></div>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+              <div class="tool-actions">
+                <button class="button button-primary" id="run-cipher" type="submit">Szyfruj wiadomość</button>
+                <button class="button button-secondary" id="clear-tool" type="button">Wyczyść</button>
+              </div>
+            </div>
+          </form>
+          <div class="result-panel" aria-live="polite">
+            <div class="result-heading"><label for="result">Wynik</label><button type="button" id="copy-result" class="copy-button" disabled><span aria-hidden="true">▢</span> Kopiuj wynik</button></div>
+            <textarea id="result" rows="5" placeholder="Tutaj pojawi się wynik…" readonly aria-label="Wynik szyfrowania lub deszyfrowania"></textarea>
+            <p class="privacy-note">Obsługiwane są litery A–Z i a–z. Wielkość liter zostaje zachowana; polskie znaki, spacje, cyfry oraz interpunkcja pozostają bez zmian.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="przyklad">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / Przykład krok po kroku</p>
+        <h2>Zobacz szyfr<br><span>w praktyce</span></h2>
+        <p>Tekst jawny: <code>TAJEMNICA</code> · klucz: <code>KOT</code> · dopasowany klucz: <code>KOTKOTKOT</code>.</p>
+      </div>
+      <div class="example-card reveal">
+        <div class="table-scroll" tabindex="0" aria-label="Tabela szyfrowania tekstu TAJEMNICA">
+          <table class="process-table">
+            <thead><tr><th scope="col">Pozycja</th><th scope="col">Tekst (P)</th><th scope="col">Klucz (K)</th><th scope="col">Wartości</th><th scope="col">Wynik (C)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>T = 19</td><td>K = 10</td><td>(19 + 10) mod 26 = 3</td><td>D</td></tr>
+              <tr><th scope="row">2</th><td>A = 0</td><td>O = 14</td><td>(0 + 14) mod 26 = 14</td><td>O</td></tr>
+              <tr><th scope="row">3</th><td>J = 9</td><td>T = 19</td><td>(9 + 19) mod 26 = 2</td><td>C</td></tr>
+              <tr><th scope="row">4</th><td>E = 4</td><td>K = 10</td><td>(4 + 10) mod 26 = 14</td><td>O</td></tr>
+              <tr><th scope="row">5</th><td>M = 12</td><td>O = 14</td><td>(12 + 14) mod 26 = 0</td><td>A</td></tr>
+              <tr><th scope="row">6</th><td>N = 13</td><td>T = 19</td><td>(13 + 19) mod 26 = 6</td><td>G</td></tr>
+              <tr><th scope="row">7</th><td>I = 8</td><td>K = 10</td><td>(8 + 10) mod 26 = 18</td><td>S</td></tr>
+              <tr><th scope="row">8</th><td>C = 2</td><td>O = 14</td><td>(2 + 14) mod 26 = 16</td><td>Q</td></tr>
+              <tr><th scope="row">9</th><td>A = 0</td><td>T = 19</td><td>(0 + 19) mod 26 = 19</td><td>T</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example-result"><span>TEKST ZASZYFROWANY</span><strong>DOCOAGSQT</strong></div>
+        <h3 class="decryption-heading">Proces odszyfrowania</h3>
+        <p class="decryption-intro">Odejmij wartość każdej litery klucza od szyfrogramu. Dodajemy 26 przed modulo, aby uniknąć wartości ujemnych.</p>
+        <div class="table-scroll" tabindex="0" aria-label="Tabela odszyfrowania tekstu DOCOAGSQT">
+          <table class="process-table">
+            <thead><tr><th scope="col">Pozycja</th><th scope="col">Szyfrogram (C)</th><th scope="col">Klucz (K)</th><th scope="col">Wartości</th><th scope="col">Tekst (P)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>D = 3</td><td>K = 10</td><td>(3 − 10 + 26) mod 26 = 19</td><td>T</td></tr>
+              <tr><th scope="row">2</th><td>O = 14</td><td>O = 14</td><td>(14 − 14 + 26) mod 26 = 0</td><td>A</td></tr>
+              <tr><th scope="row">3</th><td>C = 2</td><td>T = 19</td><td>(2 − 19 + 26) mod 26 = 9</td><td>J</td></tr>
+              <tr><th scope="row">4</th><td>O = 14</td><td>K = 10</td><td>(14 − 10 + 26) mod 26 = 4</td><td>E</td></tr>
+              <tr><th scope="row">5</th><td>A = 0</td><td>O = 14</td><td>(0 − 14 + 26) mod 26 = 12</td><td>M</td></tr>
+              <tr><th scope="row">6</th><td>G = 6</td><td>T = 19</td><td>(6 − 19 + 26) mod 26 = 13</td><td>N</td></tr>
+              <tr><th scope="row">7</th><td>S = 18</td><td>K = 10</td><td>(18 − 10 + 26) mod 26 = 8</td><td>I</td></tr>
+              <tr><th scope="row">8</th><td>Q = 16</td><td>O = 14</td><td>(16 − 14 + 26) mod 26 = 2</td><td>C</td></tr>
+              <tr><th scope="row">9</th><td>T = 19</td><td>T = 19</td><td>(19 − 19 + 26) mod 26 = 0</td><td>A</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="correction-note"><strong>Uwaga:</strong> wynik <code>DODWZBCOK</code> podany w założeniach nie wynika ze wzoru \(C = (P + K) \bmod 26\). Dla alfabetu A = 0 i klucza KOT prawidłowy szyfrogram to <code>DOCOAGSQT</code>, z którego klucz KOTKOTKOT odtwarza <code>TAJEMNICA</code>.</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="ciekawostki">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / Warto wiedzieć</p>
+          <h2>Pięć rzeczy,<br><span>które warto znać</span></h2>
+        </div>
+        <div class="facts-grid">
+          <article class="fact-card reveal"><span>01</span><h3>„Niemożliwy do złamania”?</h3><p>Powtarzany klucz zyskał opinię niezwykle trudnego do złamania. Ta reputacja przetrwała, mimo że istniały już metody jego analizy.</p></article>
+          <article class="fact-card reveal"><span>02</span><h3>Tabula recta</h3><p>Tablica Vigenère’a to 26 przesuniętych alfabetów. Wiersz wybiera litera klucza, a kolumna — litera tekstu.</p></article>
+          <article class="fact-card reveal"><span>03</span><h3>Klucz zostawia ślady</h3><p>Powtarzające się fragmenty szyfrogramu mogą wskazywać na powtarzanie się klucza. Kasiski wykorzystał takie odległości do oszacowania jego długości.</p></article>
+          <article class="fact-card reveal"><span>04</span><h3>Częstotliwość ma znaczenie</h3><p>Po ustaleniu długości klucza grupy liter szyfrują się jak szyfry Cezara. Analiza częstotliwości pomaga odzyskać przesunięcia.</p></article>
+          <article class="fact-card reveal"><span>05</span><h3>Jeden czy wiele alfabetów?</h3><p>Szyfr monoalfabetyczny zastępuje litery zawsze tak samo. Polialfabetyczny — jak Vigenère’a — zmienia podstawienie zależnie od klucza.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="podsumowanie">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / Podsumowanie</p>
+        <h2>Świetna lekcja.<br><span>Nie współczesna ochrona.</span></h2>
+        <p>Vigenère pokazuje, jak klucz i wiele alfabetów mogą utrudnić analizę — oraz dlaczego powtarzalność jest słabym punktem.</p>
+      </div>
+      <div class="pros-cons">
+        <article class="summary-card reveal"><h3>Zalety</h3><ul><li>Bardziej złożony niż szyfr Cezara.</li><li>Wykorzystuje wiele alfabetów podstawieniowych.</li><li>Wynik zależy od wybranego klucza.</li></ul></article>
+        <article class="summary-card reveal"><h3>Ograniczenia</h3><ul><li>Powtarzające się wzorce ujawniają długość klucza.</li><li>Znana długość klucza ułatwia analizę.</li><li>Nie chroni poufnych danych według współczesnych standardów.</li></ul></article>
+      </div>
+      <p class="disclaimer reveal"><strong>Ważne:</strong> szyfr Vigenère’a ma dziś znaczenie edukacyjne i historyczne. Nie używaj go do ochrony haseł, danych osobowych ani poufnych informacji.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span> CRYPTOLAB</a><p>Klasyczna kryptografia, zrozumiale i interaktywnie.</p></div>
+      <div class="footer-links"><span class="footer-label">Odkrywaj</span><a href="#historia">Historia</a><a href="#zasada">Jak działa?</a><a href="#szyfrator">Szyfrator</a><a href="#przyklad">Przykład</a></div>
+      <div class="footer-meta"><p>Projekt edukacyjny — nie służy do ochrony poufnych danych.</p><p>© <span id="year"></span> CRYPTOLAB</p></div>
+    </div>
+  </footer>
+</body>
+</html>
